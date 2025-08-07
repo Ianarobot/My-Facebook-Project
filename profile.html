@@ -1,0 +1,512 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Profile</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link rel="icon" href="https://www.facebook.com/favicon.ico" type="image/x-icon">
+
+  <style>
+    body{
+        background-color: rgb(242,244,247);
+        margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+    .thirdIcons {
+      background-color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      margin-left: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+    .navbar-icon {
+      color: #050505;
+      font-size: 24px;
+      margin: 0 12px;
+    }
+
+    .navbar {
+      background-color: white;
+      padding: 8px 16px;
+    }
+    .custom-shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+     @media (max-width: 768px) {
+    .center_nav {
+      display: none !important;
+    }
+    }
+    .cover-photo {
+      height: 300px;
+      background: url('zendaya.jpg') center/cover no-repeat;
+      position: relative;
+      width: 1000px;
+      margin-left: 100px;
+      border-radius: 8px;
+    }
+
+    .profile-pic {
+      width: 170px;
+      height: 170px;
+      border-radius: 50%;
+      border: 5px solid white;
+      position: absolute;
+      bottom: -120px;
+      left: 50px;
+      object-fit: cover;
+      
+    }
+
+    .profile-info {
+      margin-top: 100px;
+      
+    }
+
+    .btn-group-custom .btn {
+      margin-right: 50px;
+      
+    }
+    .btn{
+        margin-top: -20px;
+        margin-right: 50px;
+        border-radius: 6px;
+        background-color: #dde0e4;
+    }
+     .nav-tabs .nav-link {
+      color: #606770;
+      font-weight: 500;
+    }
+    .nav-tabs .nav-link.active {
+      color: #1877f2; /* Facebook blue */
+      border-color: transparent;
+      border-bottom: 3px solid #1877f2;
+      background-color: transparent;
+    }
+    .tab-container {
+      border-bottom: 1px solid #dddfe2;
+    }
+    .more-button {
+      background-color: #f0f2f5;
+      border: none;
+      border-radius: 8px;
+      padding: 6px 12px;
+    }
+    .profile-sidebar {
+      border-radius: 10px;
+      background-color: #f0f2f5;
+      padding: 15px;
+    }
+    .btn-block {
+      width: 100%;
+    }
+    .section-header {
+      font-weight: bold;
+      font-size: 18px;
+    }
+    .tab-active {
+      color: #1877f2;
+      border-bottom: 2px solid #1877f2;
+    }
+    /* Hide scrollbar for Webkit (Chrome, Safari) */
+    .sidebar-scroll::-webkit-scrollbar {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar sticky-top custom-shadow">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center w-100 flex-wrap">
+
+      <!-- Left Column: Logo + Search -->
+      <div class="d-flex align-items-center left_nav">
+        <img src="fbicon.png" alt="facebook-logo" style="width: 40px; margin-right: 8px;" />
+        <input class="form-control rounded-pill" type="search" placeholder="Search Facebook" style="background-color: #f0f2f5; max-width: 250px;">
+      </div>
+
+      <!-- Center Column: Nav Icons (hide on small screens) -->
+      <div class="d-flex justify-content-center center_nav d-none d-md-flex">
+        <a href="Newsfeed.html" class="navbar-icon"><i class="fas fa-home me-5" style="color: rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-tv me-5" style="color: rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-store me-5" style="color: rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-people-group me-5" style="color:rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-gamepad me-5" style="color: rgb(120,123,126)"></i></a>
+      </div>
+
+      <!-- Right Column: Action Icons -->
+      <div class="d-flex align-items-center gap-2 right_nav">
+        <button class="thirdIcons"><i class="fas fa-th"></i></button>
+        <button class="thirdIcons"><i class="fab fa-facebook-messenger"></i></button>
+        <button class="thirdIcons"><i class="fas fa-bell"></i></button>
+        <button class="thirdIcons">
+          <a href="profile.html"><img src="zendaya.jpg" alt="profile" style="width: 28px; border-radius: 50%;" /></a>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+  <!-- Card Container -->
+  <div class="card" style="background-color: white;">
+    <div class="container-fluid p-0">
+      <!-- Cover Photo -->
+      <div class="cover-photo">
+        <!-- Profile Picture -->
+        <img src="nick jonas.jpg" alt="Profile" class="profile-pic">
+      </div>
+
+      <!-- Profile Info -->
+      <div class="container profile-info">
+        <div class="row align-items-center">
+          <div class="col-md-6">
+            <div style="margin-left: 250px; margin-top: -90px;">
+              <h2 class="fw-bold">Abigail Osita </h2>
+              <p class="text-muted">661 followers • 265 following</p>
+            </div>
+          </div>
+          <div class="col-md-6 text-md-end btn-group-custom">
+            <div style="margin-right: 70px;">
+              <button class="btn btn-primary" style="margin-left: -30px; margin-bottom: 20px; margin-top: -120px; background-color: #1877f2;">
+                <img src="pro.png" alt="" style="color: white;">Professional dashboard
+              </button>
+              <button class="btn" style="background-color: rgb(226,229,233); margin-right: 20px; margin-bottom: 20px; margin-top: -120px; margin-left: -50px;">
+                <img src="pen.png" alt="">Edit
+              </button>
+            </div>
+            <span>
+              <button class="btn" style="background-color: rgb(226,229,233); margin-top: -100px; margin-right: 160px;">
+                <img src="advertise.png" alt=""> Advertise
+              </button>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tabs -->
+      <center><hr style="width: 1000px; margin-top:-20px;"></center>
+      <div class="container-fluid mt-3 tab-container" style="margin-left: 130px;">
+        <div class="d-flex align-items-center justify-content-between">
+          <ul class="nav nav-tabs border-0">
+            <li class="nav-item"><a class="nav-link active" href="#">Posts</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">About</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Reels</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Photos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Videos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#">Groups</a></li>
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" data-bs-toggle="dropdown" href="#" role="button">More</a>
+              <ul class="dropdown-menu">
+                <li><a class="dropdown-item" href="#">Events</a></li>
+                <li><a class="dropdown-item" href="#">Friends</a></li>
+                <li><a class="dropdown-item" href="#">Music</a></li>
+                <li><a class="dropdown-item" href="#">Check-ins</a></li>
+              </ul>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Profile Content -->
+  <div class="container mt-4">
+    <div class="row">
+      <!-- Sidebar -->
+      <div class="col-md-4 sidebar-scroll" style="position: sticky; top: 0; height: 100vh; overflow-y: auto;">
+        <div class="card p-3 mb-3">
+          <h5 class="mb-3">Intro</h5><br>
+          <button class="btn btn-light btn-block mb-3">Add bio</button>
+          <ul class="list-unstyled">
+            <li class="mb-2"><i class="bi bi-info-circle"></i> <strong>Profile</strong> · Digital creator</li>
+            <li class="mb-2"><i class="bi bi-mortarboard"></i> Studied at Federal university Otuoke Bayelsa State</li>
+            <li class="mb-2"><i class="bi bi-house-door"></i> Lives in <strong>Benin, Nigeria</strong></li>
+            <li class="mb-2"><i class="bi bi-geo-alt"></i> From <strong>Enugu, Nigeria</strong></li>
+          </ul>
+          <button class="btn btn-light btn-block mb-2">Edit details</button><br>
+          <button class="btn btn-light btn-block">Add featured</button>
+        </div>
+
+        <div class="card p-3 mb-3" style="border-radius: 6px; height: 400px;">
+          <h5 class="mb-3">Photos</h5><br>
+          <div class="d-flex gap-1" style="margin-top: -20px;">
+            <img src="pic.jpg" alt="" style="height: 100px;width: 100px;">
+            <img src="pic2.jpg" alt="" style="height: 100px;width: 100px;">
+            <img src="tom.jpg" alt="" style="height: 100px;width: 100px;">
+          </div><br>
+          <div class="d-flex gap-1" style="margin-top: -17px;">
+            <img src="dwayne.jpg" alt="" style="height: 100px;width: 100px;">
+            <img src="deepika.jpg" alt="" style="height: 100px;width: 100px;">
+            <img src="pic.jpg" alt="" style="height: 100px;width: 100px;">
+          </div><br>
+          <div class="d-flex gap-1"style="margin-top: -17px;">
+            <img src="buchi.jpg" alt="" style="height: 100px;width: 100px;">
+            <img src="books.jpg" alt="" style="height: 100px;width: 100px;">
+            <img src="pic.jpg" alt="" style="height: 100px;width: 100px;">
+          </div><br>
+        </div>
+
+        <div class="card p-3 mb-3" style="border-radius: 6px;">
+  <!-- Header -->
+  <div class="d-flex justify-content-between align-items-center mb-1">
+    <h5 class="mb-0 fw-bold">Friends</h5>
+    <a href="#" class="text-primary text-decoration-none">See all friends</a>
+  </div>
+  <small class="text-muted mb-3">661 friends</small>
+
+  <!-- Friends Grid -->
+  <div class="row g-2">
+    <!-- Friend 1 -->
+    <div class="col-4 text-center">
+      <img src="pic.jpg" alt="Friend 1" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Swill Odion</div>
+    </div>
+
+    <!-- Friend 2 -->
+    <div class="col-4 text-center">
+      <img src="pic2.jpg" alt="Friend 2" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Dab Bie</div>
+    </div>
+
+    <!-- Friend 3 -->
+    <div class="col-4 text-center">
+      <img src="tom.jpg" alt="Friend 3" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Morgan Lee</div>
+    </div>
+
+    <!-- Friend 4 -->
+    <div class="col-4 text-center">
+      <img src="dwayne.jpg" alt="Friend 4" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Akpoebisu Progress</div>
+    </div>
+
+    <!-- Friend 5 -->
+    <div class="col-4 text-center">
+      <img src="deepika.jpg" alt="Friend 5" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Pst Clinton Morrison</div>
+    </div>
+
+    <!-- Friend 6 -->
+    <div class="col-4 text-center">
+      <img src="pic.jpg" alt="Friend 6" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Tim Flash</div>
+    </div>
+
+     <!-- Friend 4 -->
+    <div class="col-4 text-center">
+      <img src="will.jpg" alt="Friend 4" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Akpoebisu Progress</div>
+    </div>
+
+    <!-- Friend 5 -->
+    <div class="col-4 text-center">
+      <img src="deepika.jpg" alt="Friend 5" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Pst Clinton Morrison</div>
+    </div>
+
+    <!-- Friend 6 -->
+    <div class="col-4 text-center">
+      <img src="angelina.jpg" alt="Friend 6" class="img-fluid rounded" style="height: 100px; width: 100px; object-fit: cover;">
+      <div class="fw-normal small mt-1">Tim Flash</div>
+    </div>
+    
+  </div>
+</div>
+    <span style="font-size: small;">Privacy &middot; Terms &middot; Advertising &middot; Ad Choices &middot;Cookies&middot; More &middot;Meta
+  </span>
+      </div>
+
+      <!-- Main Feed -->
+      <div class="col-md-8" >
+        <!-- Post Composer -->
+        <div class="card p-3 mb-3" style="width: 600px; height: 120px; border-radius: 10px;">
+          <div class="d-flex align-items-center mb-2">
+            <img src="tom.jpg" class="rounded-circle me-2" alt="User" style="height: 45px; width: 45px; border-radius: 50%;">
+            <input class="form-control" placeholder="What's on your mind?" />
+          </div>
+          <div class="d-flex justify-content-between" style="margin-top: 20px;">
+            <button class="btn text-danger" style="height: 15px; background-color: white;"><i class="bi bi-camera-video"></i> Live video</button>
+            <button class="btn text-success" style="height: 15px; background-color: white;"><i class="bi bi-image"></i> Photo/video</button>
+            <button class="btn text-pink" style="height: 15px; background-color: white;"><i class="bi bi-film"></i> Reel</button>
+          </div>
+        </div>
+
+        <!-- Filter & View -->
+        <div class="card p-3 mb-2" style="width: 600px; border-radius: 10px;">
+          <div class="d-flex justify-content-between align-items-center mb-2">
+            <h5 class="mb-0">Posts</h5>
+            <div>
+              <button class="btn btn-light me-2" style="margin-top: 10px;"><i class="bi bi-sliders"></i> Filters</button>
+              <button class="btn btn-light" style="margin-top: 10px;"><i class="bi bi-gear"></i> Manage posts</button>
+            </div>
+          </div>
+          <div class="d-flex border-top pt-2">
+            <div class="me-4 tab-active"><i class="bi bi-list"></i> List view</div>
+            <div><i class="bi bi-grid"></i> Grid view</div>
+          </div>
+        </div>
+
+        <!-- Example Post -->
+        <div class="card p-3 mt-2" style="width: 600px; border-radius: 10px;">
+          <div class="d-flex align-items-center mb-2">
+            <img src="nick jonas.jpg" class="rounded-circle me-2" alt="User" style="width: 45px; height: 45px; border-radius: 10px;">
+            <div>
+              <strong>Abigail Osita</strong> &nbsp;<span>Updated her cover photo.</span><br>
+              <small>July 17 at 9:39 AM · 🌐</small>
+            </div>
+          </div>
+          
+          <img src="zendaya.jpg" class="img-fluid rounded">
+          <div class="action-bar d-flex justify-content-between text-center">
+            <button class="btn flex-fill" style="background-color: white;margin-top: 20px;"><i class="fas fa-thumbs-up"></i> Like</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fas fa-comment-alt"></i> Comment</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fab fa-whatsapp"></i> Send</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fas fa-share"></i> Share</button>
+          </div>
+          <!-- Insights and Create ad -->
+  <div class="d-flex justify-content-between align-items-center px-2 pb-2 border-bottom">
+    <div class="text-muted small">
+      <i class="bi bi-info-circle"></i> No insights to show
+    </div>
+    <button class="btn btn-primary btn-sm" style="margin-top: 10px;background-color: #1877f2;">Create ad</button>
+  </div>
+
+  <!-- Reactions and Comments -->
+  <div class="d-flex justify-content-between align-items-center pt-2 px-2">
+    <div class="d-flex align-items-center">
+      <!-- Reactions -->
+      <div class="me-2 d-flex align-items-center">
+        <img src="zendaya.jpg" alt="Like" style="width: 20px; height: 20px; margin-right: -6px; border-radius: 50%;">
+        <img src="pic.jpg" alt="Love" style="width: 20px; height: 20px; margin-right: -6px; border-radius: 50%;">
+        <img src="will.jpg" alt="Care" style="width: 20px; height: 20px; border-radius: 50%;">
+      </div>
+      <!-- Names -->
+      <small class="text-muted">
+        Hannah Teare, Dab Bie and 23 others
+      </small>
+    </div>
+
+    <!-- Comment Count -->
+    <div class="d-flex align-items-center">
+      <small class="text-muted me-1">13</small>
+      <i class="bi bi-chat-dots"></i>
+    </div>
+  </div>
+        </div>
+
+        <div class="card p-3 mt-2" style="width: 600px; border-radius: 10px;">
+          <div class="d-flex align-items-center mb-2">
+            <img src="nick jonas.jpg" class="rounded-circle me-2" alt="User" style="width: 45px; height: 45px; border-radius: 10px;">
+            <div>
+              <strong>Abigail Osita</strong> &nbsp;<span>Updated her Profile Picture.</span><br>
+              <small>July 17 at 9:00 AM · 🌐</small>
+            </div>
+          </div>
+          
+          <img src="pic.jpg" class="img-fluid rounded">
+          <div class="action-bar d-flex justify-content-between text-center">
+            <button class="btn flex-fill" style="background-color: white;margin-top: 20px;"><i class="fas fa-thumbs-up"></i> Like</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fas fa-comment-alt"></i> Comment</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fab fa-whatsapp"></i> Send</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fas fa-share"></i> Share</button>
+          </div>
+          <!-- Insights and Create ad -->
+  <div class="d-flex justify-content-between align-items-center px-2 pb-2 border-bottom">
+    <div class="text-muted small">
+      <i class="bi bi-info-circle"></i> No insights to show
+    </div>
+    <button class="btn btn-primary btn-sm" style="margin-top: 10px;background-color: #1877f2;">Create ad</button>
+  </div>
+
+  <!-- Reactions and Comments -->
+  <div class="d-flex justify-content-between align-items-center pt-2 px-2">
+    <div class="d-flex align-items-center">
+      <!-- Reactions -->
+      <div class="me-2 d-flex align-items-center">
+        <img src="zendaya.jpg" alt="Like" style="width: 20px; height: 20px; margin-right: -6px; border-radius: 50%;">
+        <img src="pic.jpg" alt="Love" style="width: 20px; height: 20px; margin-right: -6px; border-radius: 50%;">
+        <img src="will.jpg" alt="Care" style="width: 20px; height: 20px; border-radius: 50%;">
+      </div>
+      <!-- Names -->
+      <small class="text-muted">
+        Hannah Teare, Dab Bie and 23 others
+      </small>
+    </div>
+
+    <!-- Comment Count -->
+    <div class="d-flex align-items-center">
+      <small class="text-muted me-1">13</small>
+      <i class="bi bi-chat-dots"></i>
+    </div>
+  </div>
+        </div>
+
+        <div class="card p-3 mt-2" style="width: 600px; border-radius: 10px;">
+          <div class="d-flex align-items-center mb-2">
+            <img src="nick jonas.jpg" class="rounded-circle me-2" alt="User" style="width: 45px; height: 45px; border-radius: 10px;">
+            <div>
+              <strong>Abigail Osita</strong> &nbsp;<br>
+              <small>July 15 at 10:40 AM · 🌐</small>
+              
+            </div>
+          </div>
+          <p>Watch this!</p>
+          <video src="Screen Recording 2025-05-28 095927.mp4" class="img-fluid rounded" controls></video>
+          <div class="action-bar d-flex justify-content-between text-center">
+            <button class="btn flex-fill" style="background-color: white;margin-top: 20px;"><i class="fas fa-thumbs-up"></i> Like</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fas fa-comment-alt"></i> Comment</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fab fa-whatsapp"></i> Send</button>
+            <button class="btn flex-fill" style="background-color: white; margin-top: 20px;"><i class="fas fa-share"></i> Share</button>
+          </div>
+          <!-- Insights and Create ad -->
+  <div class="d-flex justify-content-between align-items-center px-2 pb-2 border-bottom">
+    <div class="text-muted small">
+      <i class="bi bi-info-circle"></i> No insights to show
+    </div>
+    <button class="btn btn-primary btn-sm" style="margin-top: 10px;background-color: #1877f2;">Create ad</button>
+  </div>
+
+  <!-- Reactions and Comments -->
+  <div class="d-flex justify-content-between align-items-center pt-2 px-2">
+    <div class="d-flex align-items-center">
+      <!-- Reactions -->
+      <div class="me-2 d-flex align-items-center">
+        <img src="zendaya.jpg" alt="Like" style="width: 20px; height: 20px; margin-right: -6px; border-radius: 50%;">
+        <img src="pic.jpg" alt="Love" style="width: 20px; height: 20px; margin-right: -6px; border-radius: 50%;">
+        <img src="will.jpg" alt="Care" style="width: 20px; height: 20px; border-radius: 50%;">
+      </div>
+      <!-- Names -->
+      <small class="text-muted">
+        Hannah Teare, Dab Bie and 23 others
+      </small>
+    </div>
+
+    <!-- Comment Count -->
+    <div class="d-flex align-items-center">
+      <small class="text-muted me-1">13</small>
+      <i class="bi bi-chat-dots"></i>
+    </div>
+  </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+
+</html>
+

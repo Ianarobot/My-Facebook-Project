@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Facebook</title>
+
+  <!-- Font Awesome + Bootstrap -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <link rel="stylesheet" href="bootstrap-5.1.3-dist/css/bootstrap.css">
+  <link rel="icon" href="https://www.facebook.com/favicon.ico" type="image/x-icon">
+  <style>
+    body {
+      background-color: #f0f2f5;
+      margin: 0;
+      padding: 0;
+      overflow-x: hidden;
+    }
+
+    .thirdIcons {
+      background-color: white;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      margin-left: 10px;
+      box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+    }
+
+    .navbar-icon {
+      color: #050505;
+      font-size: 24px;
+      margin: 0 12px;
+    }
+
+    .navbar {
+      background-color: white;
+      padding: 8px 16px;
+    }
+    .custom-shadow {
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    }
+     /* Fixed Sidebars */
+    .left-sidebar, .right-sidebar {
+      position: fixed;
+      top: 0;
+      bottom: 0;
+      overflow-y: auto;
+      height: 100vh;
+      padding: 1rem;
+    }
+
+    .left-sidebar {
+      left: 0;
+      width: 250px;
+      background-color: #f1f3f5;
+    }
+    
+    .nav-link {
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: #050505;
+      transition: background-color 0.2s ease;
+      
+    }
+
+    .nav-link:hover {
+      background-color: #e4e6eb;
+      text-decoration: none;
+    }
+
+
+    .right-sidebar {
+      right: 0;
+      width: 300px;
+      
+      
+    }
+
+    /* Main content fills the space between sidebars */
+    .main-content {
+      margin-left: 250px;
+      margin-right: 250px;
+      padding: 2rem;
+      
+      min-height: 100vh;
+      text-align: center;
+    }
+    .card_1 {
+        justify-content: center;
+        width: 500px;
+        height: 150px;
+        text-align: center;
+        ;
+    }
+    .card_2{
+      width: 118px;
+      border-radius: 15px; 
+       margin-left: 10px; 
+       margin-top: 10px;
+       height: 200px;
+       overflow: hidden;
+    }
+    .card_2 img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+    #first_card {
+      margin-left: 60px;
+    }
+    .main_card{
+      width: 400px;
+      margin-top: 10px;
+      border-radius: 15px;
+      margin-left: 60px;
+    }
+    .card-title {
+      text-align: left;
+    }
+    .card-subtitle {
+      text-align: left;
+      margin-left: 40px;
+      margin-top: -17px;
+      font-size: small;
+
+    }
+     .action-bar {
+      border-top: 1px solid #ddd;
+      padding: 10px 0;
+    }
+    .action-bar .btn {
+      background: none;
+      border: none;
+      color: #555;
+      font-weight: 500;
+    }
+    .action-bar .btn:hover {
+      background-color: #f2f2f2;
+      border-radius: 8px;
+    }
+    .action-bar i {
+      margin-right: 6px;
+    }
+    a {
+      color: black;
+    }
+    
+
+    /* Optional: Prevent Bootstrap container from adding padding */
+    .container-fluid {
+      padding: 0;
+    }
+
+    @media (max-width: 768px) {
+      .left-sidebar, .right-sidebar {
+        display: none;
+      }
+      .main-content {
+        margin: 0;
+      }
+    }
+    .liked {
+      color: #1877f2 !important; /* Facebook blue */
+      font-weight: 600;
+    }
+    @media (max-width: 768px) {
+    .center_nav {
+      display: none !important;
+    }
+    }
+
+     .card-friend {
+      border-radius: 12px;
+      overflow: hidden;
+      position: relative;
+    }
+    .card-friend img {
+      object-fit: cover;
+      height: 200px;
+      width: 100%;
+    }
+    .dismiss-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(255,255,255,0.9);
+      border: none;
+      border-radius: 50%;
+      width: 30px;
+      height: 30px;
+      font-weight: bold;
+      line-height: 1;
+    }
+    .carousel-inner {
+      display: flex;
+    }
+    .carousel-item {
+      flex: 0 0 auto;
+      width: 250px;
+      margin-right: 10px;
+    }
+    .mutual-friends {
+      color: gray;
+      font-size: 0.9rem;
+    }
+    .hide-scrollbar {
+    overflow-x: auto;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+  .hide-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  </style>
+</head>
+<body>
+
+<nav class="navbar sticky-top custom-shadow">
+  <div class="container-fluid">
+    <div class="d-flex justify-content-between align-items-center w-100 flex-wrap">
+
+      <!-- Left Column: Logo + Search -->
+      <div class="d-flex align-items-center left_nav">
+        <img src="fbicon.png" alt="facebook-logo" style="width: 40px; margin-right: 8px;" />
+        <input class="form-control rounded-pill" type="search" placeholder="Search Facebook" style="background-color: #f0f2f5; max-width: 250px;">
+      </div>
+
+      <!-- Center Column: Nav Icons (hide on small screens) -->
+      <div class="d-flex justify-content-center center_nav d-none d-md-flex">
+        <a href="#" class="navbar-icon"><i class="fas fa-home me-5" style="color: rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-tv me-5" style="color: rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-store me-5" style="color: rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-people-group me-5" style="color:rgb(120,123,126);"></i></a>
+        <a href="#" class="navbar-icon"><i class="fas fa-gamepad me-5" style="color: rgb(120,123,126)"></i></a>
+      </div>
+
+      <!-- Right Column: Action Icons -->
+      <div class="d-flex align-items-center gap-2 right_nav">
+        <button class="thirdIcons"><i class="fas fa-th"></i></button>
+        <button class="thirdIcons"><i class="fab fa-facebook-messenger"></i></button>
+        <button class="thirdIcons"><i class="fas fa-bell"></i></button>
+        <button class="thirdIcons">
+          <a href="profile.html"><img src="zendaya.jpg" alt="profile" style="width: 28px; border-radius: 50%;" /></a>
+        </button>
+      </div>
+
+    </div>
+  </div>
+</nav>
+
+
+ <!-- Left Sidebar -->
+  <div class="left-sidebar" style="margin-top: 20px;">
+    <h5>Left Sidebar</h5>
+    <ul class="nav flex-column" >
+      <li class="nav-item"><a class="nav-link" href="#"><img src="zendaya.jpg" alt="" style="width: 35px; height: 35px; border-radius: 50%;">&nbsp; &nbsp;Abigail</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><img src="meta.png" alt="" style="width: 30px; height: 30px;">&nbsp; &nbsp;Meta AI</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-user-friends"></i>&nbsp; &nbsp;Friends</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><img src="chart.png" alt="" style="width: 30px; height: 30px;">&nbsp; &nbsp;Professional Dashboard</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><img src="feeds.png" alt="" style="width: 30px; height: 30px;">&nbsp; &nbsp;Feed</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-users"></i>&nbsp; &nbsp;Groups</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-store"></i>&nbsp; &nbsp;Marketplace</a></li>
+     <!-- hidden section -->
+      <div id="moreLinks" class="d-none">
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-bullhorn"></i>&nbsp; &nbsp; Ad center</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-chart-line"></i>&nbsp; &nbsp;Ads manager</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-birthday-cake">&nbsp; &nbsp;</i>Birthdays</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><img src="climate.png" alt="" style="width: 30px; height: 30px;">&nbsp; &nbsp;Climate science Center</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-calendar-alt"></i>&nbsp; &nbsp; Events</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-hand-holding-heart">&nbsp; &nbsp;</i>Fundraisers</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-gamepad"></i>&nbsp; &nbsp;Gaming video</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fas fa-images"></i>&nbsp; &nbsp;Memories</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fab fa-facebook-messenger"></i>&nbsp; &nbsp;Messenger</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><img src="mk.png" alt="" style="width: 30px; height: 30px;">&nbsp; &nbsp;Messenger kids</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><img src="orders.png" alt="" style="width: 30px; height: 30px;">&nbsp; &nbsp;Orders and Payments</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-flag"></i>Pages</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-gamepad"></i>Play games</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><img src="Raa.png" alt="" style="width: 30px; height: 30px;">Recent ad activity</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-video"></i>Reels</a></li>
+      <li class="nav-item"><a class="nav-link" href="#"><i class="fa-solid fa-bookmark"></i>Saved</a></li>
+      </div>
+    </ul>
+     <!-- See More / See Less Button -->
+  <button class="btn btn-link p-0 d-flex align-items-center margin-top-5" id="toggleBtn" onclick="toggleLinks()">
+  <span id="toggleText" style="text-decoration: none;">See More</span>
+  <i id="toggleIcon" class="fas fa-chevron-down ms-1"></i>
+</button>
+<hr>
+<div>
+  <p>Your shortcuts</p>
+ <span> <img src="tweet.jpg" alt="" style="height: 60px; margin-bottom: 10px; border-radius: 6px;">Tweet Savages</span><br>
+ <span><img src="books.jpg" alt=""  style="height: 60px; width:60px;border-radius: 50%; margin-bottom: 10px; border-radius: 6px;"> Polyglot's Journey</span>  <br>
+  <span style="font-size: small;">Privacy &middot; Terms &middot; Advertising &middot; Ad Choices &middot;Cookies&middot; More &middot;Meta  &copy; 2025
+  </span>
+</div>
+  </div>
+
+  <!-- Right Sidebar -->
+  <div class="right-sidebar" style="margin-top: 20px; padding-left: 10px;">
+  <p style="margin-top: 50px;">Sponsored</p>
+  <div style="height: 1200px;">
+    <!-- First Sponsored Item -->
+    <div class="d-flex mb-3">
+      <img src="woman.jpg" alt="" style="height: 130px; width: 130px; border-radius: 6px;">
+      <div style="margin-left: 10px;">
+        <strong>Convert crypto to cash  in 60 seconds</strong><br>
+      </div>
+    </div>
+
+    <!-- Second Sponsored Item -->
+    <div class="d-flex mb-3">
+      <img src="woman2.jpg" alt="" style="height: 130px; width: 130px; border-radius: 6px;">
+      <div style="margin-left: 10px;">
+        <strong>Earn your degrees for free</strong>
+      </div>
+    </div>
+    <hr>
+    <div>
+    <div class="d-flex">
+      <p>Friend requests</p>
+      <a href="" style="margin-left: 100px;">see all</a>
+    </div>
+    <div class="d-flex">
+      <img src="vin.jpg" alt="" style="width: 50px; height: 50px; border-radius: 50%;">
+      <p style="margin-left: 12px;"><b>Vin Diesel</b></p>
+      <span style="margin-left: 100px;">2w</span>
+      </div>
+      <div style="margin-left: 60px; margin-top: -15px; ">
+      <button style="height: 40px; width: 90px;border-radius: 10px; background-color: rgb(8,102,255); border-color: rgb(8,102,255); color: white;"><b>Confirm</b></button>
+      <button style="height: 40px; width: 90px; border-radius: 10px; background-color: rgb(226,229,233); border-color: rgb(226,229,233);"><b>Delete</b></button>
+      </div>
+    </div>
+    <hr>
+    <div>
+      <p><b>Birthdays</b></p>
+      <p>🎁 <b>John Cena</b> and <b>Mark Walhberg</b> have birthdays today</p>
+    </div>
+    <hr>
+    <div>
+    <div class="d-flex">
+      <b>Contacts</b>
+      <i class="fas fa-search" style="font-size: 18px; color: gray; margin-left: 150px;"></i>
+      <i class="fas fa-ellipsis-h" style="font-size: 18px; color: gray; margin-left: 20px;"></i>
+    </div>
+    <div>
+   <span style="margin-bottom: 50px;"> <img src="meta.png" alt="" style="height: 40px; width: 40px;"><b style="margin-left: 10px;">Meta AI</b></span><br>
+  <div style="margin-bottom: 10px;"> <span> <img src="angelina.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Angelina Jolie</b></span><br></div>
+  <div style="margin-bottom: 10px;"> <span> <img src="dwayne.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Dwayne Johnson</b></span><br></div>
+  <div style="margin-bottom: 10px;"> <span> <img src="zendaya.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Zendaya</b></span><br></div>
+  <div style="margin-bottom: 10px;"> <span> <img src="keke.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Keke Palmer</b></span><br></div>
+  <div style="margin-bottom: 10px;"><span> <img src="buchi.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Buchi Franklin</b></span><br></div>
+  <div style="margin-bottom: 10px;"><span> <img src="tom.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Tom Cruise</b></span><br></div>
+  <div style="margin-bottom: 10px;"> <span> <img src="will.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Will Smith</b></span><br></div>
+  <div style="margin-bottom: 10px;"> <span> <img src="priyanka.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Priyanka Chopra</b></span><br></div>
+  <div style="margin-bottom: 10px;"> <span> <img src="nick jonas.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Nick Jonas</b></span><br></div>
+   <div style="margin-bottom: 10px;"><span> <img src="deepika.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%; border-color: #555;"><b style="margin-left: 10px;">Deepika Padukone</b></span><br></div>
+  </div>
+  </div>
+  <hr>
+  <p>Community Chats</p>
+  <div>
+    <div class="d-flex mb-2">
+      <img src="fuo.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%;">
+      <div style="margin-left: 10px;">
+        <strong>FUO SCHLOLAR'S HUB</strong>
+        <P>Federal University, Otuoke (FUO)</P>
+      </div>
+    </div>
+
+    <div class="d-flex mb-2">
+      <img src="general.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%;">
+      <div style="margin-left: 10px;">
+        <strong>GENERAL CHATS</strong>
+        <p>Polyglot's Uncensored</p>
+      </div>
+    </div>
+  </div>
+<hr>
+<div>
+  <p>Group Chats</p>
+  <div class="d-flex mb-1">
+      <img src="friends.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%;">
+      <div style="margin-left: 10px;">
+        <strong>World Friends</strong>
+        <p>Polyglot's Uncensored</p>
+      </div>
+    </div>
+
+    <div class="d-flex mb-1">
+      <img src="upcoming.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%;">
+      <div style="margin-left: 10px;">
+        <strong>upcoming University</strong>
+        <p>Polyglot's Uncensored</p>
+      </div>
+    </div>
+
+    <div class="d-flex mb-1">
+      <img src="henry-danger.jpg" alt="" style="height: 40px; width: 40px; border-radius: 50%;">
+      <div style="margin-left: 10px;">
+        <strong>Henry Danger</strong>
+      </div>
+    </div>
+
+    <div class="d-flex mb-1" style="margin-bottom: 15px;">
+     <button style="height: 40px; width: 40px; border-radius: 50%; margin-bottom: 10px;"><strong><i class="fas fa-plus"></i></strong></button>
+      <div style="margin-left: 10px;">
+        <strong style="margin-top: 7px;">Create Group Chat</strong>
+      </div>
+    </div>
+</div>
+
+</div>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+    <div class="card card_1 " style="margin-left: 60px; border-radius: 20px; margin-top: -18px;">
+      <div class="d-flex  gap-2" style="margin-left: 20px; ;">
+       <a href="profile.html"> <img src="zendaya.jpg" alt="facebook-logo" style="width: 40px; margin-right: 8px; height: 40px; border-radius: 50%;"/></a>
+        <input class="form-control rounded-pill" type="search" placeholder="What's on your mind, Abigail?" style="background-color: #f0f2f5; max-width: 400px;">
+        </div>
+        <hr class="my-3" style="margin-left: 15px; margin-right: 15px;">
+        <div class="d-flex justify-content-between px-2">
+  <div class="d-flex align-items-center gap-2 text-danger" style="margin-left: 25px;">
+    <i class="fas fa-video"></i> <span>Live video</span>
+  </div>
+  <div class="d-flex align-items-center gap-2 text-success">
+    <i class="fas fa-image"></i> <span>Photo/video</span>
+  </div>
+  <div class="d-flex align-items-center gap-2" style="color: #f02849; margin-right: 25px;">
+    <i class="fas fa-film"></i> <span>Reel</span>
+  </div>
+</div>
+    </div>
+<div class="d-flex">
+      <div class="card card_2" id="first_card">
+        <img src="WhatsApp Image 2025-06-15 at 10.57.21 (1).jpeg" alt="" style="width: auto; height: 200px; " >
+      </div>
+      <div class="card card_2">
+        <img src="zendaya.jpg" alt="" style="width: auto; height: 200px;">
+      </div>
+      <div class="card card_2">
+        <img src="Aston.png" alt="" style="width: auto; height: 200px;  ">
+      </div>
+        <div class="card card_2" >
+        <img src="WhatsApp Image 2025-06-15 at 10.57.21 (1).jpeg" alt="" style="width: auto; height: 200px;" >
+      </div>
+  </div>
+    
+  <div class="card main_card" style="width:500px;">
+   <div class="card-body">
+    <div class="profile d-flex">
+    <img src="pic.jpg" alt="" style="border-radius: 50%; width: 40px; height: 40px; border-color: blue; border-style: solid;">
+     <b> <h6 class="card-title">Ibrahim Ademola Shakirudeen</h6></b>
+      </div>
+      <h6 class="card-subtitle mb-2 text-muted ">Yesterday at 3:00PM &middot;&nbsp;<i class="fas fa-earth-americas"></i>&nbsp;&middot;</h6>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+    <img src="https://images.unsplash.com/photo-1561154464-82e9adf32764?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=crop&w=800&q=60" class="card-img-top" alt="...">
+     <div class="action-bar d-flex justify-content-between text-center">
+      <button class="btn flex-fill"><i class="fas fa-thumbs-up"></i> Like</button>
+      <button class="btn flex-fill"><i class="fas fa-comment-alt"></i> Comment</button>
+      <button class="btn flex-fill"><i class="fab fa-whatsapp"></i> Send</button>
+      <button class="btn flex-fill"><i class="fas fa-share"></i> Share</button>
+    </div>
+  </div>
+   <div class="card main_card" style="width:500px;">
+   <div class="card-body">
+    <div class="profile d-flex">
+    <img src="pic.jpg" alt="" style="border-radius: 50%; width: 40px; height: 40px; border-color: blue; border-style: solid;">
+     <b> <h6 class="card-title">Ibrahim Ademola Shakirudeen</h6></b>
+      </div>
+      <h6 class="card-subtitle mb-2 text-muted ">Yesterday at 3:00PM &middot;&nbsp;<i class="fas fa-earth-americas"></i>&nbsp;&middot;</h6>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+    <img src="pic2.jpg" class="card-img-top" alt="...">
+     <div class="action-bar d-flex justify-content-between text-center">
+      <button class="btn flex-fill"><i class="fas fa-thumbs-up"></i> Like</button>
+      <button class="btn flex-fill"><i class="fas fa-comment-alt"></i> Comment</button>
+      <button class="btn flex-fill"><i class="fab fa-whatsapp"></i> Send</button>
+      <button class="btn flex-fill"><i class="fas fa-share"></i> Share</button>
+    </div>
+  </div>
+  <div class="card main_card" style="width:500px;">
+   <div class="card-body">
+    <div class="profile d-flex">
+    <img src="pic.jpg" alt="" style="border-radius: 50%; width: 40px; height: 40px; border-color: blue; border-style: solid;">
+     <b> <h6 class="card-title">Ibrahim Ademola Shakirudeen</h6></b>
+      </div>
+      <h6 class="card-subtitle mb-2 text-muted ">Yesterday at 3:00PM &middot;&nbsp;<i class="fas fa-earth-americas"></i>&nbsp;&middot;</h6>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+    <img src="woman.jpg" class="card-img-top" alt="...">
+     <div class="action-bar d-flex justify-content-between text-center">
+      <button class="btn flex-fill"><i class="fas fa-thumbs-up"></i> Like</button>
+      <button class="btn flex-fill"><i class="fas fa-comment-alt"></i> Comment</button>
+      <button class="btn flex-fill"><i class="fab fa-whatsapp"></i> Send</button>
+      <button class="btn flex-fill"><i class="fas fa-share"></i> Share</button>
+    </div>
+  </div>
+  <div class="card main_card" style="width:500px;">
+   <div class="card-body">
+    <div class="profile d-flex">
+    <img src="pic.jpg" alt="" style="border-radius: 50%; width: 40px; height: 40px; border-color: blue; border-style: solid;">
+     <b> <h6 class="card-title">Ibrahim Ademola Shakirudeen</h6></b>
+      </div>
+      <h6 class="card-subtitle mb-2 text-muted ">Yesterday at 3:00PM &middot;&nbsp;<i class="fas fa-earth-americas"></i>&nbsp;&middot;</h6>
+      <p class="card-text">Some quick example text to build on the card title and make up the bulk of the card's content.</p>
+    </div>
+    <img src="friends.jpg" class="card-img-top" alt="...">
+     <div class="action-bar d-flex justify-content-between text-center">
+      <button class="btn flex-fill"><i class="fas fa-thumbs-up"></i> Like</button>
+      <button class="btn flex-fill"><i class="fas fa-comment-alt"></i> Comment</button>
+      <button class="btn flex-fill"><i class="fab fa-whatsapp"></i> Send</button>
+      <button class="btn flex-fill"><i class="fas fa-share"></i> Share</button>
+    </div>
+  </div>
+
+  <div class="container mt-4">
+  <div class="card-friend p-3 shadow-sm" style="background-color: white; width: 500px;margin-left: 35px; border-radius: 15px;">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <div><i class="fas fa-user-friends me-2"></i><strong>People you may know</strong></div>
+      <i class="fas fa-ellipsis-h"></i>
+    </div>
+
+    <div class="d-flex overflow-auto hide-scrollbar">
+      <!-- Card 1 -->
+      <div class="card-friend me-2" style="min-width: 200px;">
+        <button class="dismiss-btn">×</button>
+        <img src="buchi.jpg" alt="User 1">
+        <div class="p-2">
+          <strong>Ugwoke Godspower</strong><br>
+          <span class="mutual-friends">2 mutual friends</span>
+          <button class="btn btn-light w-100 mt-2">
+            <i class="fas fa-user-plus me-1 text-primary"></i> Add friend
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="card-friend me-2" style="min-width: 200px;">
+        <button class="dismiss-btn">×</button>
+        <img src="zendaya.jpg" alt="User 2">
+        <div class="p-2">
+          <strong>SMA Web</strong><br>
+          <span class="mutual-friends">1 mutual friend</span>
+          <button class="btn btn-light w-100 mt-2">
+            <i class="fas fa-user-plus me-1 text-primary"></i> Add friend
+          </button>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="card-friend me-2" style="min-width: 200px;">
+        <button class="dismiss-btn">×</button>
+        <img src="will.jpg" alt="User 3">
+        <div class="p-2">
+          <strong>Web Dev</strong><br>
+          <span class="mutual-friends">3 mutual friends</span>
+          <button class="btn btn-light w-100 mt-2">
+            <i class="fas fa-user-plus me-1 text-primary"></i> Add friend
+          </button>
+        </div>
+      </div>
+    </div>
+    
+
+    <div class="text-primary mt-3">
+      <a href="#" class="text-decoration-none">See all</a>
+    </div>
+  </div>
+</div>
+
+    <h1>Main Feed</h1>
+    <p>This is the scrollable middle section (news feed, etc.).</p>
+    <div style="height: 1500px;">Scrollable main content</div>
+  </div>
+
+  
+    
+  <script>
+  function toggleLinks() {
+    const moreLinks = document.getElementById("moreLinks");
+    const toggleText = document.getElementById("toggleText");
+    const toggleIcon = document.getElementById("toggleIcon");
+
+    if (moreLinks.classList.contains("d-none")) {
+      moreLinks.classList.remove("d-none");
+      toggleText.textContent = "See Less";
+      toggleIcon.classList.remove("fa-chevron-down");
+      toggleIcon.classList.add("fa-chevron-up");
+    } else {
+      moreLinks.classList.add("d-none");
+      toggleText.textContent = "See More";
+      toggleIcon.classList.remove("fa-chevron-up");
+      toggleIcon.classList.add("fa-chevron-down");
+    }
+  }
+
+  $(document).ready(function(){
+  $(".action-bar button").first().click(function(){
+    $(this).toggleClass("liked");
+
+    if ($(this).hasClass("liked")) {
+      $(this).html('<i class="fas fa-thumbs-up"></i> Liked');
+    } else {
+      $(this).html('<i class="fas fa-thumbs-up"></i> Like');
+    }
+  });
+});
+
+</script>
+
+
+
+
+<script src="bootstrap-5.1.3-dist/js/bootstrap.js"></script>
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

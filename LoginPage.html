@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="icon" href="https://www.facebook.com/favicon.ico" type="image/x-icon">
+
+    <style>
+        html{
+            background-color:rgb(242,244,247);
+            font-family: Helvetica, Arial, sans-serif;
+        }
+        body h1{
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        input{
+            height: 15px;
+            width: 250px;
+            padding: 10px;
+            font-size: 16px;
+            border-radius: 4px;
+            border-color: black;
+        }
+        input:focus{
+            border-color: blue;
+        }
+        .card{
+            background-color: rgb(255,255,255);
+            width: 300px;
+            margin: 50px auto;
+            padding: 20px;
+            border: 1px solid;
+            border-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0, 0.1);
+            text-align: center;
+        }
+        /* Style for disabled button */
+        #login.disabled {
+            opacity: 0.6;
+            pointer-events: none; /* Prevents clicks */
+            cursor: not-allowed;
+        }
+    </style>
+</head>
+<body>
+    <b> <h1 style="margin-top: 20px; color: blue; font-family: Helvetica, Arial, sans-serif; font-size: 50px;">facebook</h1></b>
+    <div class="card">
+        <form action="#">
+            <p>Log in to Facebook</p>
+            <label for="email"></label>
+            <input type="email or number" id="email" name="email" placeholder="Email address or Phone number" required>
+            <br> <br>
+
+            <label for="Password"></label>
+            <input type="password" id="password" name="Password" placeholder="Password" required>
+            <br> <br>
+            <a href="Newsfeed.html" id="login"
+               style="display: inline-block;
+                      height: 30px; 
+                      width: 270px; 
+                      background-color: rgb(24,119,242); 
+                      color: white; 
+                      border-radius: 4px; 
+                      border: none; 
+                      text-align: center; 
+                      line-height: 30px; 
+                      text-decoration: none; 
+                      font-weight: bold;"
+               class="disabled">
+                Login
+            </a><br>
+
+            <p style="color: rgb(24,119,242);">Forgotten account?</p>
+            <p>or</p>
+            <a href="Sign2.html" class="btn btn-success " style="background-color:rgb(66,183,42); border-color: rgb(66,183,42); border-radius: 4px; padding: 8px; width:400px;color: white; text-decoration: none;">
+                <b>Create new account</b>
+            </a>
+        </form>
+    </div>
+
+    <script>
+        const emailInput = document.getElementById('email');
+        const passwordInput = document.getElementById('password');
+        const loginButton = document.getElementById('login');
+
+        function checkInputs() {
+            if (emailInput.value.trim() !== '' && passwordInput.value.trim() !== '') {
+                loginButton.classList.remove('disabled');
+            } else {
+                loginButton.classList.add('disabled');
+            }
+        }
+
+        // Add event listeners to input fields
+        emailInput.addEventListener('input', checkInputs);
+        passwordInput.addEventListener('input', checkInputs);
+
+        // Initial check when the page loads 
+        checkInputs();
+    </script>
+</body>
+</html>
